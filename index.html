@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KitaAct</title>
+    <!-- css -->
+    <link rel="stylesheet" href="CSS/style.css" />
+
+    <link
+      class="icon"
+      rel="shortcut icon"
+      href="asset/community-fill (2).svg"
+      type="image/x-icon"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+      integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- leaflet -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+
+  <body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+      <!-- Interactive Particles -->
+      <div class="particles-container" id="particlesContainer"></div>
+
+      <!-- Geometric Shapes -->
+      <div class="geometric-shape shape-1"></div>
+      <div class="geometric-shape shape-2"></div>
+      <div class="geometric-shape shape-3"></div>
+    </div>
+    <!-- End Animated Background -->
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-content">
+        <a href="#" class="logo">
+          <img src="asset/building-2-line.svg" alt="Logo KitaAct" />
+          <span>KitaAct</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#fitur">Peta</a></li>
+          <li><a href="#tentang">Laporan</a></li>
+          <li><a href="#kontak">Statistika</a></li>
+        </ul>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="nav-overlay" id="navOverlay">
+        <span class="close-btn" id="closeBtn">&times;</span>
+        <ul class="overlay-menu">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- End Navbar -->
+
+    <!-- hero section -->
+    <div class="container">
+      <section id="beranda" class="hero-section">
+        <div class="container mx-auto px-6">
+          <div class="hero-split">
+            <div class="hero-content">
+              <div class="typing-container">
+                <h1 class="typing-text" id="typingText">E-Report</h1>
+                <span class="typing-cursor"></span>
+              </div>
+              <p class="hero-subtitle">
+                Platform digital revolusioner untuk warga Komplek Dahlia.
+                Laporkan keluhan dengan cepat, pantau progress real-time, dan
+                jadikan lingkungan Anda lebih baik.
+              </p>
+              <div class="cta-container">
+                <a href="#peta-laporan" class="cta-button">
+                  <span>Mulai Melapor</span>
+                  <i class="fas fa-arrow-right cta-icon"></i>
+                </a>
+              </div>
+            </div>
+            <!-- Right Content - 3D Stats Cards -->
+            <div class="stats-3d-container">
+              <div class="stat-card-3d" onclick="animateCard(this)">
+                <i class="fas fa-file-alt stat-icon-3d"></i>
+                <div class="stat-number-3d">245</div>
+                <div class="stat-label-3d">Total Laporan</div>
+              </div>
+              <div class="stat-card-3d" onclick="animateCard(this)">
+                <i class="fas fa-check-circle stat-icon-3d"></i>
+                <div class="stat-number-3d">189</div>
+                <div class="stat-label-3d">Terkonfirmasi</div>
+              </div>
+              <div class="stat-card-3d" onclick="animateCard(this)">
+                <i class="fas fa-clock stat-icon-3d"></i>
+                <div class="stat-number-3d">56</div>
+                <div class="stat-label-3d">Dalam Proses</div>
+              </div>
+              <div class="stat-card-3d" onclick="animateCard(this)">
+                <i class="fas fa-users stat-icon-3d"></i>
+                <div class="stat-number-3d">156</div>
+                <div class="stat-label-3d">Warga Aktif</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- end of hero section -->
+      <!-- map section -->
+      <section id="peta-laporan">
+        <div class="container">
+          <div class="text-center">
+            <h2>Peta Laporan Interaktif</h2>
+            <p>Lokasi real-time keluhan warga</p>
+          </div>
+
+          <div class="map-container">
+            <div class="button-group">
+              <button class="btn btn-primary">
+                <i class="fas fa-globe"></i> Semua
+              </button>
+              <button class="btn btn-gray">
+                <i class="fas fa-trash"></i> Sampah
+              </button>
+              <button class="btn btn-gray">
+                <i class="fas fa-lightbulb"></i> Lampu
+              </button>
+              <button class="btn btn-gray">
+                <i class="fas fa-shield-alt"></i> Keamanan
+              </button>
+              <button class="btn btn-gray">
+                <i class="fas fa-ellipsis-h"></i> Lainnya
+              </button>
+            </div>
+
+            <!-- PETA AKTUAL -->
+            <div id="map"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Action Button -->
+      <div class="fab-container">
+        <button class="fab-button" onclick="openModal()">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+
+      <!-- status -->
+      <section class="report-stats">
+        <div class="stat-item">
+          <h3 id="stat-total">0</h3>
+          <p>Total Laporan</p>
+        </div>
+        <div class="stat-item">
+          <h3 id="stat-pending">0</h3>
+          <p>Menunggu</p>
+        </div>
+        <div class="stat-item">
+          <h3 id="stat-progress">0</h3>
+          <p>Di Proses</p>
+        </div>
+        <div class="stat-item">
+          <h3 id="stat-resolved">0</h3>
+          <p>Selesai</p>
+        </div>
+      </section>
+
+      <!-- report section -->
+      <section class="reports-section">
+        <div class="section-header text-center">
+          <h2 class="section-title">Daftar Laporan Terbaru</h2>
+          <p class="section-subtitle">Keluhan dari seluruh masyarakat</p>
+        </div>
+
+        <!-- Search box -->
+        <div class="search-wrapper">
+          <input
+            type="text"
+            class="search-box"
+            id="searchInput"
+            placeholder="Cari laporan berdasarkan nama, lokasi, atau kategori..."
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <!-- Filter buttons (status laporan) -->
+        <div class="filter-buttons">
+          <button class="filter-btn active">Semua</button>
+          <button class="filter-btn">Menunggu</button>
+          <button class="filter-btn">Di Proses</button>
+          <button class="filter-btn">Selesai</button>
+        </div>
+
+        <!-- menampilkan report -->
+        <div id="reportsList" class="reports-grid"></div>
+      </section>
+
+      <!-- Statistik Section -->
+      <section id="statistik" class="statistik-section">
+        <div class="stats-header">
+          <h2>Statistik Performa</h2>
+          <p>Data analitik layanan</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>77%</h3>
+            <p>Tingkat Penyelesaian</p>
+          </div>
+
+          <div class="stat-card">
+            <i class="fas fa-hourglass-half"></i>
+            <h3>3.5</h3>
+            <p>Rata-rata Hari</p>
+          </div>
+
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3>156</h3>
+            <p>Warga Aktif</p>
+          </div>
+
+          <div class="stat-card">
+            <i class="fas fa-star"></i>
+            <h3>4.8</h3>
+            <p>Rating Layanan</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-section">
+        <div class="chart-card">
+          <h2 class="chart-title">
+            <i class="fas fa-chart-pie"></i> Distribusi Keluhan per Kategori
+          </h2>
+
+          <div class="chart-grid">
+            <div class="chart-container">
+              <canvas id="categoryChart" width="400" height="300"></canvas>
+            </div>
+
+            <div class="category-list">
+              <div class="category-item">
+                <div class="category-left">
+                  <div
+                    class="color-box"
+                    style="background-color: #06b6d4"
+                  ></div>
+                  <span>Infrastruktur</span>
+                </div>
+                <div class="category-right">
+                  <p class="count">456</p>
+                  <p class="percent">37%</p>
+                </div>
+              </div>
+
+              <div class="category-item">
+                <div class="category-left">
+                  <div
+                    class="color-box"
+                    style="background-color: #10b981"
+                  ></div>
+                  <span>Lingkungan</span>
+                </div>
+                <div class="category-right">
+                  <p class="count">312</p>
+                  <p class="percent">25%</p>
+                </div>
+              </div>
+
+              <div class="category-item">
+                <div class="category-left">
+                  <div
+                    class="color-box"
+                    style="background-color: #f59e0b"
+                  ></div>
+                  <span>Pelayanan Publik</span>
+                </div>
+                <div class="category-right">
+                  <p class="count">247</p>
+                  <p class="percent">20%</p>
+                </div>
+              </div>
+
+              <div class="category-item">
+                <div class="category-left">
+                  <div
+                    class="color-box"
+                    style="background-color: #ef4444"
+                  ></div>
+                  <span>Keamanan</span>
+                </div>
+                <div class="category-right">
+                  <p class="count">148</p>
+                  <p class="percent">12%</p>
+                </div>
+              </div>
+
+              <div class="category-item">
+                <div class="category-left">
+                  <div
+                    class="color-box"
+                    style="background-color: #a855f7"
+                  ></div>
+                  <span>Lainnya</span>
+                </div>
+                <div class="category-right">
+                  <p class="count">71</p>
+                  <p class="percent">6%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>
+          &copy; 2023 City Care App, bersama membangun kota yang lebih baik.
+        </p>
+      </footer>
+      <!-- end footer -->
+
+      <!-- Modal -->
+      <div class="modal" id="modalTambah">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Tambah Laporan Baru</h2>
+            <button class="btn-close" onclick="closeModal()">&times;</button>
+          </div>
+          <form id="addForm" action="" class="report-form">
+            <!-- ID -->
+            <input type="hidden" />
+            <!-- Judul Laporan -->
+            <div class="form-group">
+              <label for="judul">Judul Laporan *</label>
+              <input
+                id="judul"
+                type="text"
+                placeholder="Contoh: Jalan Berlubang di Jl. Sudirman"
+                required
+              />
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label for="kategori">Kategori *</label>
+              <select id="kategori" required>
+                <option value="">Pilih Kategori</option>
+                <option value="jalan">Jalan dan Infrastruktur</option>
+                <option value="kebersihan">Kebersihan</option>
+                <option value="lampu">Lampu Jalan</option>
+                <option value="drainase">Drainase</option>
+                <option value="fasilitas">Fasilitas</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <!-- Deskripsi Laporan -->
+            <div class="form-group">
+              <label for="deskripsi">Deskripsi Laporan *</label>
+              <textarea
+                id="deskripsi"
+                rows="4"
+                placeholder="Jelaskan detail masalah yang ingin dilaporkan"
+                required
+              ></textarea>
+            </div>
+
+            <!-- Lokasi -->
+            <div class="form-group">
+              <label for="lokasi">Lokasi *</label>
+              <input
+                id="lokasi"
+                type="text"
+                placeholder="Contoh: Jl. Sudirman No. 123"
+                required
+              />
+            </div>
+
+            <!-- Kecamatan & Kelurahan -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="kecamatan">Kecamatan *</label>
+                <input
+                  id="kecamatan"
+                  type="text"
+                  placeholder="Jonggol"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="kelurahan">Kelurahan *</label>
+                <input
+                  id="kelurahan"
+                  type="text"
+                  placeholder="Sukasirna"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Garis Pemisah -->
+            <div class="form-divider"></div>
+
+            <!-- Nama Pelapor -->
+            <div class="form-group">
+              <label for="nama">Nama Pelapor *</label>
+              <input
+                id="nama"
+                type="text"
+                placeholder="Nama Lengkap Anda"
+                required
+              />
+            </div>
+
+            <!-- Email & Telepon -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">email *</label>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="email@example.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="telepon">No. Telepon *</label>
+                <input
+                  id="telepon"
+                  type="number"
+                  placeholder="08xxxxxx"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Tombol -->
+            <div class="form-actions">
+              <button type="button" class="btn-cancel" onclick="closeModal()">
+                Batal
+              </button>
+              <button type="submit" class="btn-submit">Kirim Laporan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- modal detail -->
+
+      <!-- Modal Detail -->
+      <!-- Modal Detail Laporan -->
+      <div class="modal" id="modalDetail">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="detailJudul">Judul Laporan</h2>
+            <button class="btn-close" onclick="closeDetailModal()">
+              &times;
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <p><strong>Kategori:</strong> <span id="detailKategori"></span></p>
+            <p>
+              <strong>Deskripsi:</strong> <span id="detailDeskripsi"></span>
+            </p>
+            <p><strong>Lokasi:</strong> <span id="detailLokasi"></span></p>
+            <p>
+              <strong>Kecamatan:</strong> <span id="detailKecamatan"></span>
+            </p>
+            <p>
+              <strong>Kelurahan:</strong> <span id="detailKelurahan"></span>
+            </p>
+            <p><strong>Nama Pelapor:</strong> <span id="detailNama"></span></p>
+            <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+            <p>
+              <strong>No. Telepon:</strong> <span id="detailTelepon"></span>
+            </p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-cancel" onclick="closeDetailModal()">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- js -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+      <script src="js/data.js"></script>
+      <script src="js/reportManager.js"></script>
+      <script src="js/ui.js"></script>
+
+      <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+      ></script>
+      <script src="js/map.js"></script>
+    </div>
+  </body>
+</html>
